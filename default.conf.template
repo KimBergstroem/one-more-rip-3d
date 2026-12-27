@@ -5,6 +5,11 @@ server {
  gzip on;
  gzip_types application/javascript text/css application/json;
  add_header X-Robots-Tag "noindex, nofollow";
+ location = /inventory.json {
+  alias /tmp/stock.json;
+  default_type application/json;
+  add_header Cache-Control "no-store";
+ }
  location / { try_files $uri $uri/ =404; }
  location /assets/ { expires 1y; }
 }
